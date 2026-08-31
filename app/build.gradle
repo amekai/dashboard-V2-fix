@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.example.tvdashboard'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.tvdashboard"
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName "1.0-gecko"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+}
+
+dependencies {
+    implementation 'androidx.leanback:leanback:1.0.0'
+
+    // GeckoView - Firefox 内核
+    // 使用 + 通配符自动匹配 Mozilla Maven 仓库中的最新 release 版本
+    implementation 'org.mozilla.geckoview:geckoview:154.0.+'
+}
